@@ -1,0 +1,7 @@
+FROM python:3.13-bookworm
+COPY consumer.py logger.py const.py .env requirements_consumer.txt wait-for-it.sh /app/
+RUN pip install --upgrade pip
+RUN pip --no-cache-dir install -r /app/requirements_consumer.txt
+WORKDIR /app
+EXPOSE 29092 29093 29094
+ENTRYPOINT ["python", "consumer.py"]
